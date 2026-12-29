@@ -927,6 +927,13 @@ class TestApprox:
             # A ragged nested sequence has no array representation.
             [[1, 2], [3]] == approx(np.array([[1, 2], [3, 4]]))
 
+    def test_numpy_array_against_list_failure(self) -> None:
+        np = pytest.importorskip("numpy")
+        with pytest.raises(AssertionError) as exc:
+            assert [1.0, 3.0] == approx(np.array([1.0, 2.0]))
+        assert "Mismatched elements: 1 / 2" in str(exc.value)
+        assert "Max absolute difference: 1.0" in str(exc.value)
+
     def test_numpy_array_wrong_shape(self):
         np = pytest.importorskip("numpy")
 

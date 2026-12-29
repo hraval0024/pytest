@@ -185,6 +185,8 @@ class ApproxNumpy(Approx[ndarray]):
     def _repr_compare(self, other_side: ndarray | list[Any]) -> list[str]:
         import itertools
 
+        import numpy as np
+
         def get_value_from_nested_list(
             nested_list: list[Any], nd_index: tuple[Any, ...]
         ) -> Any:
@@ -203,8 +205,7 @@ class ApproxNumpy(Approx[ndarray]):
         )
 
         # convert other_side to numpy array to ensure shape attribute is available
-        other_side_as_array = _as_numpy_array(other_side)
-        assert other_side_as_array is not None
+        other_side_as_array = np.asarray(other_side)
 
         if np_array_shape != other_side_as_array.shape:
             return [
